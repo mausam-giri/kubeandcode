@@ -16,9 +16,6 @@ const sortedPosts = allPosts.sort((a, b) => {
 });
 
 const latestPosts = sortedPosts.slice(0, 15);
-const latestDate = sortedPosts[0]?.data.date
-	? new Date(sortedPosts[0].data.date).toISOString().slice(0, 10)
-	: null;
 
 // Count posts per category
 const categoryCounts = new Map<string, number>();
@@ -58,12 +55,6 @@ const canonicalUrl = "https://mausamgiri.in/blogs/";
 				<span><a href={withBase("series/")}><strong>{SERIES_LIST.length}</strong> series</a></span>
 				<span class="stat-sep" aria-hidden="true">/</span>
 				<span><strong>{CATEGORIES.length}</strong> domains</span>
-				{latestDate && (
-					<>
-						<span class="stat-sep" aria-hidden="true">/</span>
-						<span>latest <strong>{latestDate}</strong></span>
-					</>
-				)}
 			</div>
 		</section>
 

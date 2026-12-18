@@ -9,8 +9,6 @@ interface Props {
 
 const { post } = Astro.props;
 const href = withBase(`${post.id}/`);
-const date = post.data.date ? new Date(post.data.date) : null;
-const isoDate = date ? date.toISOString().slice(0, 10) : null;
 const tags = (post.data.tags ?? []).slice(0, 3);
 ---
 
@@ -22,13 +20,6 @@ const tags = (post.data.tags ?? []).slice(0, 3);
 	>
 		<div class="content">
 			<div class="header">
-				{
-					date && isoDate && (
-						<time class="date" datetime={date.toISOString()}>
-							{isoDate}
-						</time>
-					)
-				}
 				<h2>{post.data.title}</h2>
 			</div>
 			{

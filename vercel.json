@@ -31,6 +31,10 @@
       "destination": "/robots.txt"
     },
     {
+      "source": "/blogs/llms.txt",
+      "destination": "/llms.txt"
+    },
+    {
       "source": "/blogs/:path*",
       "destination": "/:path*"
     }

@@ -8,32 +8,41 @@
 			pre.parentNode?.insertBefore(wrapper, pre);
 			wrapper.append(pre);
 
+			const bar = document.createElement('div');
+			bar.className = 'code-block-bar';
+
+			const lang = document.createElement('span');
+			lang.className = 'code-lang';
+			const rawLang = pre.getAttribute('data-language') || 'text';
+			lang.textContent = rawLang === 'plaintext' ? 'text' : rawLang;
+
 			const button = document.createElement('button');
 			button.type = 'button';
 			button.className = 'code-copy';
 			button.setAttribute('aria-label', 'Copy code');
-			button.textContent = 'Copy';
+			button.textContent = 'copy';
 
 			button.addEventListener('click', async () => {
 				const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
 
 				try {
 					await navigator.clipboard.writeText(code);
-					button.textContent = 'Copied';
+					button.textContent = 'copied';
 					button.classList.add('is-copied');
 					window.setTimeout(() => {
-						button.textContent = 'Copy';
+						button.textContent = 'copy';
 						button.classList.remove('is-copied');
 					}, 2000);
 				} catch {
-					button.textContent = 'Failed';
+					button.textContent = 'failed';
 					window.setTimeout(() => {
-						button.textContent = 'Copy';
+						button.textContent = 'copy';
 					}, 2000);
 				}
 			});
 
-			wrapper.prepend(button);
+			bar.append(lang, button);
+			wrapper.prepend(bar);
 		});
 	};
 

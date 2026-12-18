@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /*?*
 
-Sitemap: https://mausamgiri.in/blogs/sitemap.xml
+# Sitemaps
 Sitemap: https://mausamgiri.in/blogs/sitemap-index.xml
-Sitemap: https://blogs.mausamgiri.in/sitemap.xml
+Sitemap: https://mausamgiri.in/blogs/sitemap.xml
+
+# LLM-friendly site index (https://llmstxt.org/)
+Llms-Txt: https://mausamgiri.in/blogs/llms.txt

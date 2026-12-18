@@ -1,6 +1,6 @@
 :root {
-	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	--font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
 	--text-xs: 0.75rem;
 	--text-sm: 0.875rem;
@@ -10,30 +10,36 @@
 	--text-2xl: 1.5rem;
 	--text-3xl: 1.875rem;
 
-	--line-height: 1.6;
-	--max-width: 72rem;
-	--header-height: 3rem;
+	--line-height: 1.65;
+	--max-width: 70rem;
+	--header-height: 3.25rem;
 
-	/* High-contrast WCAG AA verified values */
-	--accent: hsl(220 85% 40%);
-	--accent-muted: hsl(220 60% 94%);
-	--bg: hsl(0 0% 100%);
-	--bg-subtle: hsl(220 20% 97%);
-	--text: hsl(220 20% 14%);
-	--text-muted: hsl(220 12% 38%);
-	--border: hsl(220 14% 86%);
-	--code-bg: hsl(220 16% 95%);
+	/* High-contrast WCAG AA ops-notebook palette */
+	--accent: hsl(186 72% 28%);
+	--accent-muted: hsl(186 45% 94%);
+	--status-ok: hsl(152 60% 36%);
+	--warn: hsl(36 85% 42%);
+	--danger: hsl(4 72% 46%);
+	--bg: hsl(210 20% 99%);
+	--bg-subtle: hsl(210 18% 96%);
+	--text: hsl(216 24% 12%);
+	--text-muted: hsl(216 12% 42%);
+	--border: hsl(216 16% 87%);
+	--code-bg: hsl(214 20% 96%);
 }
 
 :root[data-theme='dark'] {
-	--accent: hsl(220 85% 68%);
-	--accent-muted: hsl(220 30% 16%);
-	--bg: hsl(220 20% 7%);
-	--bg-subtle: hsl(220 18% 11%);
-	--text: hsl(220 15% 92%);
-	--text-muted: hsl(220 12% 68%);
-	--border: hsl(220 14% 22%);
-	--code-bg: hsl(220 16% 14%);
+	--accent: hsl(178 65% 52%);
+	--accent-muted: hsl(178 35% 14%);
+	--status-ok: hsl(152 65% 50%);
+	--warn: hsl(38 88% 58%);
+	--danger: hsl(4 78% 62%);
+	--bg: hsl(216 22% 8%);
+	--bg-subtle: hsl(216 20% 11%);
+	--text: hsl(210 16% 92%);
+	--text-muted: hsl(216 12% 66%);
+	--border: hsl(216 16% 20%);
+	--code-bg: hsl(216 20% 12%);
 }
 
 *,
@@ -183,21 +189,47 @@ pre.astro-code code {
 .code-block {
 	position: relative;
 	margin: 1.5rem 0;
+	border: 1px solid var(--border);
+	border-radius: 0.45rem;
+	background: var(--code-bg);
+	overflow: hidden;
+}
+
+.code-block-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.3rem 0.65rem 0.3rem 0.85rem;
+	border-bottom: 1px solid var(--border);
+	background: color-mix(in srgb, var(--bg-subtle) 75%, var(--code-bg));
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	color: var(--text-muted);
+}
+
+.code-lang {
+	text-transform: lowercase;
+	letter-spacing: 0.02em;
+	user-select: none;
+}
+
+.code-block pre.astro-code,
+.code-block pre:not(.astro-code) {
+	margin: 0;
+	border: none;
+	border-radius: 0;
+	padding: 0.9rem 1.1rem;
 }
 
 .code-copy {
-	position: absolute;
-	top: 0.5rem;
-	right: 0.5rem;
-	z-index: 1;
-	padding: 0.2rem 0.55rem;
+	padding: 0.15rem 0.5rem;
 	border: 1px solid var(--border);
-	border-radius: 0.35rem;
-	background: color-mix(in srgb, var(--bg) 85%, transparent);
+	border-radius: 0.3rem;
+	background: var(--bg);
 	color: var(--text-muted);
 	font-family: var(--font-mono);
-	font-size: var(--text-xs);
-	line-height: 1.4;
+	font-size: 0.7rem;
+	line-height: 1.35;
 	cursor: pointer;
 	transition:
 		color 0.15s,
@@ -363,11 +395,26 @@ pre.astro-code code {
 }
 
 .admonition {
-	margin: 1rem 0;
-	padding: 0.75rem 0.9rem;
+	margin: 1.15rem 0;
+	padding: 0.8rem 1rem;
+	border: 1px solid var(--border);
 	border-left: 3px solid var(--accent);
-	border-radius: 0 0.35rem 0.35rem 0;
+	border-radius: 0.35rem;
 	background: var(--bg-subtle);
+	font-size: var(--text-base);
+}
+
+.admonition.tip {
+	border-left-color: var(--status-ok);
+}
+
+.admonition.warning {
+	border-left-color: var(--warn);
+}
+
+.admonition.caution,
+.admonition.danger {
+	border-left-color: var(--danger);
 }
 
 .prose .mermaid {

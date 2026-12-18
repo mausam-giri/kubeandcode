@@ -22,3 +22,5 @@ pnpm-debug.log*
 
 task/
 **/*.cursor/
+
+worker-configuration.d.ts

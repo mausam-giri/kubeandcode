@@ -8,32 +8,39 @@ import { remarkContentLinks } from './src/utils/remark-content-links.js';
 import { remarkHeadingHygiene } from './src/utils/remark-heading-hygiene.js';
 import { contentAssetsIntegration } from './src/integrations/content-assets.js';
 
+import cloudflare from '@astrojs/cloudflare';
+
 const base = process.env.ASTRO_BASE ?? '/';
 const site = process.env.ASTRO_SITE ?? 'https://mausamgiri.in';
 
 export default defineConfig({
-	site,
-	base,
-	trailingSlash: 'ignore',
-	build: {
-		inlineStylesheets: 'always',
+  site,
+  base,
+  trailingSlash: 'ignore',
+
+  build: {
+      inlineStylesheets: 'always',
 	},
-	integrations: [contentAssetsIntegration()],
-	markdown: {
-		processor: unified({
-			remarkPlugins: [
-				remarkDirective,
-				remarkAdmonitions,
-				remarkHeadingHygiene,
-				remarkMermaid,
-				[remarkContentLinks, { base }],
-			],
-		}),
-		shikiConfig: {
-			themes: {
-				light: 'min-light',
-				dark: 'min-dark',
-			},
-		},
+
+  integrations: [contentAssetsIntegration()],
+
+  markdown: {
+      processor: unified({
+          remarkPlugins: [
+              remarkDirective,
+              remarkAdmonitions,
+              remarkHeadingHygiene,
+              remarkMermaid,
+              [remarkContentLinks, { base }],
+          ],
+      }),
+      shikiConfig: {
+          themes: {
+              light: 'min-light',
+              dark: 'min-dark',
+          },
+      },
 	},
+
+  adapter: cloudflare(),
 });
